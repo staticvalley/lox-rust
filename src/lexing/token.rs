@@ -1,6 +1,6 @@
 #[derive(Debug, PartialEq)]
 pub enum Token {
-    // Single-character tokens.
+    // single-character tokens.
     LeftParen,
     RightParen,
     LeftBrace,
@@ -13,7 +13,7 @@ pub enum Token {
     Slash,
     Star,
 
-    // One or two character tokens.
+    // one or two character tokens.
     Bang,
     BangEqual,
     Equal,
@@ -23,12 +23,12 @@ pub enum Token {
     Less,
     LessEqual,
 
-    // Literals.
-    Identifier,
-    String,
-    Number,
+    // literals.
+    Identifier(String),
+    String(String),
+    Number(f64),
 
-    // Keywords.
+    // keywords.
     And,
     Class,
     Else,
@@ -47,4 +47,30 @@ pub enum Token {
     While,
 
     EOF,
+}
+
+impl Token {
+    /// takes a string slice and returns a keyword token if slice is in the language, if not,
+    /// returns an identifier
+    pub fn keyword_or_identifier(text: &str) -> Token {
+        match text {
+            "and" => Token::And,
+            "class" => Token::Class,
+            "else" => Token::Else,
+            "false" => Token::False,
+            "fn" => Token::Function,
+            "for" => Token::For,
+            "if" => Token::If,
+            "null" => Token::Null,
+            "or" => Token::Or,
+            "print" => Token::Print,
+            "return" => Token::Return,
+            "super" => Token::Super,
+            "this" => Token::This,
+            "true" => Token::True,
+            "var" => Token::Var,
+            "while" => Token::While,
+            _ => Token::Identifier(text.to_string()),
+        }
+    }
 }
